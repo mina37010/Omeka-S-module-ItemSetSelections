@@ -1,0 +1,15 @@
+<?php if ($heading): ?>
+<h2><?php echo $this->escapeHtml($heading); ?></h2>
+<?php endif; ?>
+<div class="item-set-selections-actions">
+    <button type="button" class="item-set-selections-reload" data-reload-url="<?php echo $this->escapeHtmlAttr($reloadUrl); ?>" data-target="#item-set-selections-<?php echo $this->escapeHtmlAttr($blockId); ?>"><?php echo $this->escapeHtml($reloadLabel ?? 'Reload'); ?></button>
+    <?php if (!empty($linkText)): ?>
+    <a class="button" href="<?php echo $this->escapeHtmlAttr($moreUrl); ?>"><?php echo $this->escapeHtml($linkText); ?></a>
+    <?php endif; ?>
+</div>
+<div id="item-set-selections-<?php echo $this->escapeHtmlAttr($blockId); ?>" class="item-set-selections" aria-live="polite">
+    <?php echo $this->partial('item-set-selections/site/_cards', [
+        'collections' => $collections,
+        'siteSlug' => $siteSlug,
+    ]); ?>
+</div>

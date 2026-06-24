@@ -1,0 +1,10 @@
+<?php foreach ($collections as $collection): ?>
+    <?php $url = $this->url('site/resource-id', ['site-slug' => $siteSlug, 'controller' => 'item-set', 'action' => 'show', 'id' => $collection['id']]); ?>
+    <article class="item-set-selections-card"<?php if (!empty($collection['thumbnail'])): ?> style="background-image: url('<?php echo $this->escapeHtmlAttr($collection['thumbnail']); ?>')"<?php endif; ?>>
+        <a class="item-set-selections-card-link" href="<?php echo $url; ?>" aria-label="<?php echo $this->escapeHtmlAttr($collection['title']); ?>"></a>
+        <div class="item-set-selections-card-body">
+            <h3><a href="<?php echo $url; ?>"><?php echo $this->escapeHtml($collection['title']); ?></a></h3>
+            <span><?php echo (int) $collection['item_count']; ?> items</span>
+        </div>
+    </article>
+<?php endforeach; ?>

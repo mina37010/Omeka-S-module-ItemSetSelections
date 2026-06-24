@@ -1,0 +1,8 @@
+<?php $this->headLink()->appendStylesheet($this->assetUrl('css/item-set-selections.css', 'ItemSetSelections')); ?>
+<?php echo $this->pageTitle($heading ?? 'Collections'); ?>
+<div class="item-set-selections item-set-selections-list">
+    <?php echo $this->partial('item-set-selections/site/_cards', [
+        'collections' => $collections,
+        'siteSlug' => $siteSlug,
+    ]); ?>
+</div>
